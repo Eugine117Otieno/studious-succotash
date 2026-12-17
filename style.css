@@ -1,0 +1,279 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+:root {
+    --ink: #173b32;
+    --green: #1c9b69;
+    --bright: #c9f36a;
+    --cream: #fffdf3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', system-ui, sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #c9f7e4,
+        #d9efff 55%,
+        #e9ddff
+    );
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 20px clamp(16px, 4vw, 48px);
+    max-width: 1400px;
+    margin: auto;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 900;
+}
+
+.brand p {
+    margin: 2px 0;
+    color: #5b7c70;
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+nav a,
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 12px;
+    background: white;
+    color: var(--ink);
+    font-weight: 900;
+    box-shadow: 0 4px 0 #b6d9ca;
+}
+
+nav a:hover,
+.btn:hover {
+    background: #effbf4;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 12px clamp(12px, 3vw, 35px) 30px;
+}
+
+.panel,
+.card {
+    background: white;
+    border: 2px solid rgba(255,255,255,.8);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 12px 30px rgba(39,100,75,.10);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.hero h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    margin: 0 0 12px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    line-height: 1.65;
+}
+
+.island-art {
+    font-size: clamp(6rem, 18vw, 12rem);
+    text-align: center;
+    background: linear-gradient(#c9f7e4, #a6e4b2);
+    border-radius: 22px;
+    padding: 25px;
+}
+
+.btn.primary {
+    background: var(--green);
+    color: white;
+    box-shadow: 0 5px 0 #13754d;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 900;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.card h3 {
+    margin: 0 0 8px;
+}
+
+.card p {
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 10px 16px 24px;
+    color: #5d7d70;
+    font-weight: 800;
+}
+
+/* Game score panel */
+
+.hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.stat {
+    background: #effbf4;
+    border-radius: 13px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat span {
+    font-size: .68rem;
+    font-weight: 900;
+    color: #578071;
+}
+
+.stat strong {
+    font-size: 1.35rem;
+}
+
+/* Game screen */
+
+.canvas-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #8bd7a2;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.message {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgba(19,61,46,.35);
+}
+
+.message.hidden {
+    display: none;
+}
+
+.message-card {
+    max-width: 390px;
+    text-align: center;
+    background: var(--cream);
+    padding: 25px;
+    border-radius: 22px;
+}
+
+.message-card h2 {
+    margin: 5px;
+}
+
+.big-icon {
+    font-size: 3rem;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 4px;
+    font-weight: 700;
+    color: #56796b;
+}
+
+/* Missions */
+
+ul.missions {
+    padding-left: 20px;
+    line-height: 2;
+    font-size: 1.05rem;
+}
+
+.bar {
+    height: 12px;
+    background: #e7f2e9;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.bar div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #36bf83, #c3e85a);
+}
+
+/* Leaderboard */
+
+.score-list {
+    display: grid;
+    gap: 10px;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    background: #effbf4;
+    border-radius: 12px;
+    padding: 12px;
+    font-weight: 900;
+}
+
+/* Responsive design */
+
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hud {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | STUDIOUS-SUCCOTASH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <h1>🌿 STUDIOUS-SUCCOTASH</h1>
+        <p>Eco Island Adventure</p>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="game.html">Play</a>
+        <a href="missions.html">Missions</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>🏆 Island Leaderboard</h2>
+
+        <p>Your best score on this browser is saved locally.</p>
+
+        <div class="score-list">
+            <div class="score-row">
+                <span>🌿 Your Best Score</span>
+                <strong id="best">0</strong>
+            </div>
+        </div>
+
+        <p>
+            <a class="btn primary" href="game.html">
+                Try to Beat Your Score
+            </a>
+        </p>
+    </section>
+</main>
+
+<script>
+    document.getElementById("best").textContent =
+        localStorage.getItem("ecoIslandBest") || "0";
+</script>
+
+<footer>
+    Keep improving your island!
+</footer>
+
+</body>
+</html>
